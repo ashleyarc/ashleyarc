@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daniel Dante Pinontoan — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:       #0d0d0f;
+      --bg2:      #111114;
+      --bg3:      #18181c;
+      --bg4:      #1e1e24;
+      --silver:   #c8cdd8;
+      --silver2:  #8892a4;
+      --white:    #f0f2f7;
+      --accent:   #a8b4c8;
+      --glow:     rgba(180,195,220,0.12);
+      --border:   rgba(180,195,220,0.1);
+      --border2:  rgba(180,195,220,0.06);
+      --sans:     'Inter', sans-serif;
+      --mono:     'DM Mono', monospace;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--white);
+      font-family: var(--sans);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: #3a3d4a; border-radius: 2px; }
+
+    /* ── STARS BG ── */
+    #stars {
+      position: fixed; inset: 0;
+      pointer-events: none; z-index: 0;
+      overflow: hidden;
+    }
+    .star {
+      position: absolute;
+      border-radius: 50%;
+      background: #fff;
+      animation: twinkle var(--d) ease-in-out infinite;
+      opacity: 0;
+    }
+    @keyframes twinkle {
+      0%,100% { opacity: 0; }
+      50% { opacity: var(--op); }
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.2rem 3.5rem;
+      background: rgba(13,13,15,0.8);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border2);
+    }
+    .nav-logo {
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: var(--white);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+    .nav-logo span { color: var(--silver2); }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--silver2);
+      text-decoration: none;
+      letter-spacing: 0.02em;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--white); }
+
+    /* ── HERO ── */
+    #hero {
+      position: relative; z-index: 1;
+      min-height: 100vh;
+      display: flex; align-items: center;
+      padding: 8rem 3.5rem 5rem;
+    }
+    .hero-nebula {
+      position: absolute; pointer-events: none;
+      border-radius: 50%; filter: blur(100px);
+    }
+    .hero-nebula-1 {
+      width: 600px; height: 500px;
+      background: radial-gradient(ellipse, rgba(80,90,120,0.22), transparent 70%);
+      top: 5%; right: -5%;
+    }
+    .hero-nebula-2 {
+      width: 400px; height: 400px;
+      background: radial-gradient(ellipse, rgba(60,70,100,0.18), transparent 70%);
+      bottom: 10%; left: 5%;
+    }
+
+    .hero-inner { position: relative; max-width: 820px; }
+
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      color: var(--silver2);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 2rem;
+    }
+    .hero-tag .pulse {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: #6ee7b7;
+      box-shadow: 0 0 8px #6ee7b7;
+      animation: gpulse 2s ease infinite;
+    }
+    @keyframes gpulse {
+      0%,100% { opacity:1; box-shadow: 0 0 8px #6ee7b7; }
+      50% { opacity:0.5; box-shadow: 0 0 4px #6ee7b7; }
+    }
+
+    .hero-title {
+      font-size: clamp(3rem, 8vw, 6.5rem);
+      font-weight: 900;
+      line-height: 1.0;
+      letter-spacing: -0.04em;
+      margin-bottom: 1.8rem;
+    }
+    .hero-title .name-1 { color: var(--white); display: block; }
+    .hero-title .name-2 {
+      display: block;
+      background: linear-gradient(110deg, #c8cdd8 20%, #6b7280 80%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-sub {
+      font-size: 1rem;
+      color: var(--silver2);
+      max-width: 500px;
+      line-height: 1.85;
+      margin-bottom: 2.8rem;
+    }
+    .hero-typed { color: var(--silver); font-weight: 600; }
+    .cursor {
+      display: inline-block; width: 2px; height: 1em;
+      background: var(--silver);
+      margin-left: 1px; vertical-align: middle;
+      animation: blink 0.9s step-end infinite;
+    }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+    .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn {
+      font-size: 0.83rem; font-weight: 700;
+      padding: 0.85rem 1.8rem;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: all 0.22s;
+      border: none; cursor: pointer;
+      letter-spacing: 0.01em;
+    }
+    .btn-primary {
+      background: var(--white);
+      color: var(--bg);
+    }
+    .btn-primary:hover { background: var(--silver); transform: translateY(-2px); box-shadow: 0 6px 24px rgba(200,205,216,0.2); }
+    .btn-outline {
+      background: transparent;
+      color: var(--silver);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover { background: var(--bg3); border-color: rgba(200,205,216,0.25); transform: translateY(-2px); }
+
+    /* ── STATS ── */
+    .stats-strip {
+      position: relative; z-index: 1;
+      background: var(--bg2);
+      border-top: 1px solid var(--border2);
+      border-bottom: 1px solid var(--border2);
+      padding: 2.2rem 3.5rem;
+      display: flex; gap: 5rem; flex-wrap: wrap;
+      align-items: center; justify-content: center;
+    }
+    .stat { text-align: center; }
+    .stat-num {
+      font-size: 2.2rem; font-weight: 900;
+      color: var(--white);
+      letter-spacing: -0.04em; line-height: 1;
+    }
+    .stat-label {
+      font-size: 0.72rem; font-weight: 500;
+      color: var(--silver2);
+      margin-top: 0.35rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    /* ── COMMON SECTION ── */
+    section { position: relative; z-index: 1; padding: 6.5rem 3.5rem; }
+
+    .section-eyebrow {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: var(--silver2);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+      display: flex; align-items: center; gap: 0.8rem;
+    }
+    .section-eyebrow::before {
+      content: '';
+      width: 24px; height: 1px;
+      background: var(--silver2);
+      opacity: 0.5;
+    }
+    .section-title {
+      font-size: clamp(1.9rem, 4vw, 2.9rem);
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      line-height: 1.1;
+      margin-bottom: 0.8rem;
+      color: var(--white);
+    }
+    .section-title em {
+      font-style: normal;
+      background: linear-gradient(110deg, #c8cdd8, #6b7280);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .section-sub { font-size: 0.95rem; color: var(--silver2); max-width: 440px; line-height: 1.8; }
+
+    /* ── ABOUT ── */
+    #about { background: var(--bg2); }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 5rem; margin-top: 4rem; align-items: start;
+    }
+    .about-text p {
+      font-size: 0.97rem;
+      color: #8892a4;
+      line-height: 1.9;
+      margin-bottom: 1rem;
+    }
+    .about-text strong { color: var(--silver); font-weight: 600; }
+
+    .info-list { display: flex; flex-direction: column; gap: 0.7rem; }
+    .info-row {
+      display: flex; align-items: center; gap: 1rem;
+      padding: 0.95rem 1.2rem;
+      background: var(--bg3);
+      border: 1px solid var(--border2);
+      border-radius: 10px;
+      transition: border-color 0.2s;
+    }
+    .info-row:hover { border-color: var(--border); }
+    .info-ico {
+      width: 34px; height: 34px;
+      background: var(--bg4);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.95rem; flex-shrink: 0;
+    }
+    .info-lbl {
+      font-family: var(--mono);
+      font-size: 0.65rem; color: var(--silver2);
+      text-transform: uppercase; letter-spacing: 0.1em;
+      margin-bottom: 0.15rem;
+    }
+    .info-val { font-size: 0.88rem; font-weight: 600; color: var(--silver); }
+
+    /* ── SKILLS ── */
+    #skills { background: var(--bg); }
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.1rem; margin-top: 4rem;
+    }
+    .skill-card {
+      background: var(--bg2);
+      border: 1px solid var(--border2);
+      border-radius: 14px;
+      padding: 1.5rem;
+      transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+    }
+    .skill-card:hover {
+      border-color: var(--border);
+      box-shadow: 0 6px 28px rgba(0,0,0,0.4);
+      transform: translateY(-3px);
+    }
+    .skill-head {
+      display: flex; align-items: center; gap: 0.75rem;
+      margin-bottom: 1.1rem;
+    }
+    .skill-ico {
+      width: 36px; height: 36px;
+      background: var(--bg4);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem;
+    }
+    .skill-cat { font-size: 0.88rem; font-weight: 700; color: var(--silver); }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .skill-tag {
+      font-size: 0.72rem; font-weight: 500;
+      padding: 0.28rem 0.7rem;
+      background: var(--bg3);
+      border: 1px solid var(--border2);
+      border-radius: 999px;
+      color: var(--silver2);
+      transition: all 0.18s;
+    }
+    .skill-tag:hover { background: var(--bg4); border-color: var(--border); color: var(--silver); }
+
+    /* ── JOURNEY ── */
+    #journey { background: var(--bg2); }
+    .timeline { margin-top: 4rem; position: relative; padding-left: 1.8rem; }
+    .timeline::before {
+      content: '';
+      position: absolute; left: 0; top: 8px; bottom: 8px;
+      width: 1px;
+      background: linear-gradient(to bottom, rgba(200,205,216,0.35), rgba(200,205,216,0.05));
+    }
+    .tl-item { padding: 0 0 2.8rem 2rem; position: relative; }
+    .tl-item:last-child { padding-bottom: 0; }
+    .tl-dot {
+      position: absolute; left: -5.5px; top: 5px;
+      width: 11px; height: 11px; border-radius: 50%;
+      background: var(--bg2);
+      border: 2px solid rgba(200,205,216,0.4);
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .tl-item:hover .tl-dot { border-color: var(--silver); background: var(--bg4); }
+    .tl-date {
+      font-family: var(--mono);
+      font-size: 0.7rem; color: #6ee7b7;
+      letter-spacing: 0.1em; margin-bottom: 0.45rem;
+    }
+    .tl-title { font-size: 1rem; font-weight: 700; color: var(--white); margin-bottom: 0.2rem; }
+    .tl-place { font-size: 0.8rem; color: var(--silver2); font-weight: 500; margin-bottom: 0.65rem; }
+    .tl-bullets { list-style: none; display: flex; flex-direction: column; gap: 0.35rem; }
+    .tl-bullets li {
+      font-size: 0.87rem; color: #5a6375; line-height: 1.65;
+      padding-left: 1.1rem; position: relative;
+    }
+    .tl-bullets li::before {
+      content: '–';
+      position: absolute; left: 0; color: #3a3d4a;
+    }
+
+    /* ── PROJECTS ── */
+    #projects { background: var(--bg); }
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1.1rem; margin-top: 4rem;
+    }
+    .proj-card {
+      background: var(--bg2);
+      border: 1px solid var(--border2);
+      border-radius: 14px;
+      padding: 1.9rem;
+      transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
+      text-decoration: none; color: inherit; display: block;
+    }
+    .proj-card:hover {
+      border-color: var(--border);
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.5);
+    }
+    .proj-header {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      margin-bottom: 1.2rem;
+    }
+    .proj-icon {
+      width: 44px; height: 44px;
+      border-radius: 10px;
+      background: var(--bg4);
+      border: 1px solid var(--border2);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem;
+    }
+    .proj-arrow { font-size: 1rem; color: var(--silver2); transition: transform 0.2s, color 0.2s; }
+    .proj-card:hover .proj-arrow { transform: translate(3px,-3px); color: var(--silver); }
+    .proj-title { font-size: 1.05rem; font-weight: 700; color: var(--white); margin-bottom: 0.55rem; }
+    .proj-desc { font-size: 0.85rem; color: var(--silver2); line-height: 1.72; margin-bottom: 1.3rem; }
+    .proj-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .proj-tag {
+      font-size: 0.7rem; font-weight: 600;
+      padding: 0.22rem 0.6rem;
+      background: var(--bg3);
+      border: 1px solid var(--border2);
+      color: var(--silver2);
+      border-radius: 999px;
+    }
+    .proj-placeholder {
+      border-style: dashed;
+      display: flex; align-items: center; justify-content: center;
+      min-height: 200px; cursor: default;
+    }
+    .proj-placeholder:hover { transform: none; box-shadow: none; border-color: var(--border2); }
+    .proj-placeholder-text { text-align: center; font-size: 0.8rem; color: #2d3040; line-height: 2; }
+
+    /* ── CONTACT ── */
+    #contact { background: var(--bg2); text-align: center; }
+    .contact-inner { max-width: 580px; margin: 3rem auto 0; }
+    .contact-desc { font-size: 0.97rem; color: var(--silver2); line-height: 1.85; margin-bottom: 2.5rem; }
+    .contact-links { display: flex; flex-wrap: wrap; gap: 0.85rem; justify-content: center; }
+    .contact-link {
+      font-size: 0.82rem; font-weight: 600;
+      text-decoration: none;
+      padding: 0.8rem 1.5rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg3);
+      color: var(--silver);
+      display: flex; align-items: center; gap: 0.5rem;
+      transition: all 0.2s;
+    }
+    .contact-link:hover {
+      background: var(--bg4);
+      border-color: rgba(200,205,216,0.2);
+      color: var(--white);
+      transform: translateY(-2px);
+    }
+    .contact-link.primary {
+      background: var(--white);
+      color: var(--bg);
+      border-color: transparent;
+    }
+    .contact-link.primary:hover { background: var(--silver); color: var(--bg); }
+
+    /* ── FOOTER ── */
+    footer {
+      position: relative; z-index: 1;
+      background: var(--bg);
+      border-top: 1px solid var(--border2);
+      padding: 2rem 3.5rem;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
+    }
+    footer span { font-size: 0.75rem; color: #3a3d4a; }
+    footer a { color: var(--silver2); text-decoration: none; }
+    footer a:hover { color: var(--silver); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; }
+      #hero { padding: 5rem 1.5rem 3rem; }
+      section { padding: 4rem 1.5rem; }
+      .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .stats-strip { gap: 2.5rem; padding: 1.8rem 1.5rem; }
+      footer { padding: 1.5rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .cursor { animation: none; }
+      .hero-tag .pulse { animation: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- STARS -->
+<div id="stars"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">DDP<span>.dev</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#journey">Journey</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-nebula hero-nebula-1"></div>
+  <div class="hero-nebula hero-nebula-2"></div>
+  <div class="hero-inner">
+    <div class="hero-tag">
+      <span class="pulse"></span>
+      S1 Teknologi Informasi · Telkom University · Bandung
+    </div>
+    <h1 class="hero-title">
+      <span class="name-1">Daniel Dante</span>
+      <span class="name-2">Pinontoan</span>
+    </h1>
+    <p class="hero-sub">
+      <span class="hero-typed" id="typed-text"></span><span class="cursor"></span><br><br>
+      Mahasiswa IT di Bandung, fokus pada keamanan siber, pengembangan web, dan kewirausahaan digital.
+    </p>
+    <div class="hero-cta">
+      <a href="#projects" class="btn btn-primary">Lihat Proyek →</a>
+      <a href="https://github.com/ashleyarc" target="_blank" class="btn btn-outline">GitHub ↗</a>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-strip">
+  <div class="stat">
+    <div class="stat-num">2023</div>
+    <div class="stat-label">Mulai Kuliah</div>
+  </div>
+  <div class="stat">
+    <!-- ✏️ Ganti angka sesuai jumlah proyek kamu -->
+    <div class="stat-num">2+</div>
+    <div class="stat-label">Projects</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">3</div>
+    <div class="stat-label">Minat Utama</div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-eyebrow">About</div>
+  <h2 class="section-title">Siapa <em>Saya</em></h2>
+  <div class="about-grid">
+    <div class="about-text">
+      <!-- ✏️ Ganti isi paragraf berikut dengan cerita tentang dirimu -->
+      <p>
+        Saya <strong>Daniel Dante Pinontoan</strong>, mahasiswa S1 Teknologi Informasi di Telkom University, Bandung. Saya tertarik pada keamanan siber, pengembangan web, dan dunia bisnis digital.
+      </p>
+      <p>
+        Selain belajar di kampus, saya aktif menjalankan bisnis sendiri dan pernah berkontribusi di berbagai kegiatan kemasyarakatan — dari Logistic Crew di Market Day kampus hingga menjadi koordinator teknis di program pengabdian masyarakat.
+      </p>
+      <p>
+        <!-- ✏️ Ganti ini dengan sesuatu yang lebih personal tentang kamu -->
+        Bagi saya, teknologi bukan hanya soal kode — tapi tentang dampak nyata. Saya percaya entrepreneur mindset dan kemampuan teknis bisa berjalan beriringan.
+      </p>
+    </div>
+    <div class="info-list">
+      <div class="info-row">
+        <div class="info-ico">🎓</div>
+        <div>
+          <div class="info-lbl">Universitas</div>
+          <div class="info-val">Telkom University · Bandung</div>
+        </div>
+      </div>
+      <div class="info-row">
+        <div class="info-ico">📍</div>
+        <div>
+          <div class="info-lbl">Lokasi</div>
+          <!-- ✏️ Ganti dengan kota asalmu jika bukan Bandung -->
+          <div class="info-val">Bandung, Indonesia</div>
+        </div>
+      </div>
+      <div class="info-row">
+        <div class="info-ico">🔒</div>
+        <div>
+          <div class="info-lbl">Minat & Bakat</div>
+          <div class="info-val">IT Security · Web Programming · Entrepreneur</div>
+        </div>
+      </div>
+      <div class="info-row">
+        <div class="info-ico">📧</div>
+        <div>
+          <div class="info-lbl">Email</div>
+          <div class="info-val">dnlhd201@gmail.com</div>
+        </div>
+      </div>
+      <div class="info-row">
+        <div class="info-ico">✅</div>
+        <div>
+          <div class="info-lbl">Status</div>
+          <!-- ✏️ Sesuaikan statusmu -->
+          <div class="info-val">Aktif Kuliah · Open to Opportunities</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-eyebrow">Skills</div>
+  <h2 class="section-title">Apa yang Saya <em>Kuasai</em></h2>
+  <p class="section-sub">Teknologi dan kemampuan yang saya pelajari selama kuliah dan eksplorasi mandiri.</p>
+  <div class="skills-grid">
+
+    <div class="skill-card">
+      <div class="skill-head">
+        <div class="skill-ico">🔒</div>
+        <div class="skill-cat">IT Security</div>
+      </div>
+      <div class="skill-tags">
+        <span class="skill-tag">Cybersecurity</span>
+        <span class="skill-tag">Network Security</span>
+        <span class="skill-tag">Linux</span>
+        <!-- ✏️ Tambah skill security lainnya -->
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-head">
+        <div class="skill-ico">🌐</div>
+        <div class="skill-cat">Web Programming</div>
+      </div>
+      <div class="skill-tags">
+        <span class="skill-tag">HTML</span>
+        <span class="skill-tag">CSS</span>
+        <span class="skill-tag">JavaScript</span>
+        <!-- ✏️ Tambah teknologi web lainnya -->
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-head">
+        <div class="skill-ico">🛠️</div>
+        <div class="skill-cat">Tools</div>
+      </div>
+      <div class="skill-tags">
+        <span class="skill-tag">Canva</span>
+        <span class="skill-tag">Microsoft Office</span>
+        <span class="skill-tag">AI Tools</span>
+        <span class="skill-tag">ChatGPT</span>
+        <span class="skill-tag">Claude</span>
+        <span class="skill-tag">Copilot</span>
+        <span class="skill-tag">Git</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-head">
+        <div class="skill-ico">🚀</div>
+        <div class="skill-cat">Soft Skills</div>
+      </div>
+      <div class="skill-tags">
+        <span class="skill-tag">Public Speaking</span>
+        <span class="skill-tag">Leadership</span>
+        <span class="skill-tag">Problem Solving</span>
+        <span class="skill-tag">Komunikasi Efektif</span>
+        <span class="skill-tag">Manajemen Waktu</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-head">
+        <div class="skill-ico">🌏</div>
+        <div class="skill-cat">Bahasa</div>
+      </div>
+      <div class="skill-tags">
+        <span class="skill-tag">Indonesia (Native)</span>
+        <span class="skill-tag">Inggris (Aktif)</span>
+        <span class="skill-tag">Mandarin (Dasar)</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- JOURNEY -->
+<section id="journey">
+  <div class="section-eyebrow">Journey</div>
+  <h2 class="section-title">Pengalaman <em>Saya</em></h2>
+  <p class="section-sub">Perjalanan yang membentuk saya sebagai individu dan profesional.</p>
+  <div class="timeline">
+
+    <!-- PENGALAMAN KERJA -->
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-date">2025 – Sekarang</div>
+      <div class="tl-title">Archelict Store — Business Owner</div>
+      <div class="tl-place">Wirausaha · Toko Top-Up & Recharge Game Roblox Online</div>
+      <ul class="tl-bullets">
+        <li>Mendirikan dan mengelola toko top-up/recharge game Roblox secara online.</li>
+        <li>Bertanggung jawab atas seluruh transaksi, manajemen stok, dan perencanaan strategi penjualan.</li>
+        <li>Membangun relasi pelanggan dan menjaga reputasi toko melalui pelayanan yang responsif dan jujur.</li>
+        <li>Mengembangkan strategi pemasaran digital untuk meningkatkan jangkauan pasar.</li>
+      </ul>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-date">2025</div>
+      <div class="tl-title">Floobanana — Logistic Crew</div>
+      <div class="tl-place">Bisnis Makanan (Pisang Nugget & Snowwhite) · Universitas Telkom</div>
+      <ul class="tl-bullets">
+        <li>Berperan sebagai koordinator logistik dalam bisnis makanan di lingkungan kampus.</li>
+        <li>Membantu tim marketing dalam kegiatan promosi dan penjualan langsung saat Market Day kampus.</li>
+        <li>Menyiapkan alat, bahan produksi, dan mengkoordinasikan pengantaran pesanan kepada pelanggan.</li>
+        <li>Berkontribusi dalam mencapai total omset Rp1.942.000 selama periode operasional.</li>
+      </ul>
+    </div>
+
+    <!-- KEGIATAN & PENGABDIAN MASYARAKAT -->
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-date">Mei – Juni 2025</div>
+      <div class="tl-title">ITUM-4, Universitas Telkom — Koordinator Teknis</div>
+      <div class="tl-place">Kegiatan & Pengabdian Masyarakat</div>
+      <ul class="tl-bullets">
+        <li>Berperan sebagai koordinator teknis dalam kegiatan Pengabdian Masyarakat: Pelatihan Desain Digital menggunakan AI dan Canva.</li>
+        <li>Memberikan pelatihan kepada 25+ siswa SMP PGRI Buah Batu tentang penggunaan ChatGPT dan Canva AI secara produktif.</li>
+        <li>Memimpin sesi teknis dan memastikan kelancaran operasional selama kegiatan berlangsung.</li>
+        <li>100% peserta memahami konsep AI dan meningkatkan literasi digital mereka.</li>
+      </ul>
+    </div>
+
+    <!-- PENGHARGAAN -->
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-date">November 2025</div>
+      <div class="tl-title">SXC International Summit 2025 — Peserta Business Case Competition</div>
+      <div class="tl-place">Kompetisi Internasional</div>
+      <ul class="tl-bullets">
+        <li>Berpartisipasi dalam kompetisi kasus bisnis internasional bertema "Bridging the Future: Leveraging Technology to Accelerate Business Innovation and Growth".</li>
+        <li>Mengembangkan dan mempresentasikan solusi bisnis berbasis teknologi dalam forum bertaraf internasional.</li>
+      </ul>
+    </div>
+
+    <!-- PENDIDIKAN -->
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-date">2023</div>
+      <div class="tl-title">Mulai Kuliah — S1 Teknologi Informasi</div>
+      <div class="tl-place">Telkom University · Bandung, Indonesia</div>
+      <ul class="tl-bullets">
+        <li>Memulai perjalanan di dunia Teknologi Informasi dengan fokus pada keamanan siber, pemrograman web, dan kewirausahaan digital.</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-eyebrow">Projects</div>
+  <h2 class="section-title">Yang Sudah Saya <em>Bangun</em></h2>
+  <p class="section-sub">Proyek yang pernah saya kerjakan.</p>
+  <div class="projects-grid">
+
+    <a href="https://github.com/ashleyarc/Hirono" target="_blank" class="proj-card">
+      <div class="proj-header">
+        <div class="proj-icon">🌐</div>
+        <div class="proj-arrow">↗</div>
+      </div>
+      <div class="proj-title">Hirono Website</div>
+      <!-- ✏️ Ganti deskripsi ini dengan penjelasan lebih detail tentang proyek Hirono -->
+      <div class="proj-desc">
+        Website yang dibangun menggunakan HTML. Tambahkan deskripsi singkat tentang tujuan, fitur, dan apa yang kamu pelajari dari proyek ini.
+      </div>
+      <div class="proj-tags">
+        <span class="proj-tag">HTML</span>
+        <!-- ✏️ Tambah teknologi yang dipakai -->
+      </div>
+    </a>
+
+    <a href="https://github.com/ashleyarc/Tugas" target="_blank" class="proj-card">
+      <div class="proj-header">
+        <div class="proj-icon">📝</div>
+        <div class="proj-arrow">↗</div>
+      </div>
+      <div class="proj-title">Tugas Pendahuluan</div>
+      <!-- ✏️ Ceritakan lebih detail tentang tugas ini -->
+      <div class="proj-desc">
+        Kumpulan tugas pendahuluan dari praktikum atau mata kuliah. Tambahkan deskripsi topik dan teknologi yang dipelajari.
+      </div>
+      <div class="proj-tags">
+        <span class="proj-tag">Academic</span>
+        <!-- ✏️ Tambah bahasa/tools yang digunakan -->
+      </div>
+    </a>
+
+    <div class="proj-card proj-placeholder">
+      <div class="proj-placeholder-text">
+        ✏️ Tambahkan proyek kamu di sini<br/>
+        <span style="font-size:0.7rem;display:block;margin-top:0.3rem;color:#252830;">
+          Duplikat blok proj-card di atas
+        </span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-eyebrow" style="justify-content:center;">Contact</div>
+  <h2 class="section-title" style="text-align:center;">Mari <em>Terhubung</em></h2>
+  <div class="contact-inner">
+    <p class="contact-desc">
+      <!-- ✏️ Ganti teks ini dengan pesan personal kamu -->
+      Tertarik berkolaborasi, berdiskusi soal IT Security, atau punya ide proyek bersama? Saya selalu terbuka untuk koneksi baru.
+    </p>
+    <div class="contact-links">
+      <a href="mailto:dnlhd201@gmail.com" class="contact-link primary">✉️ dnlhd201@gmail.com</a>
+      <a href="https://github.com/ashleyarc" target="_blank" class="contact-link">
+        <svg width="15" height="15" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+        ashleyarc
+      </a>
+      <!-- ✏️ Uncomment & isi link LinkedIn jika sudah punya -->
+      <!-- <a href="https://linkedin.com/in/usernamekamu" target="_blank" class="contact-link">LinkedIn ↗</a> -->
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span>© 2025 Daniel Dante Pinontoan</span>
+  <span>Hosted on <a href="https://pages.github.com" target="_blank">GitHub Pages</a></span>
+</footer>
+
+<script>
+  /* ── Generate stars ── */
+  const starsEl = document.getElementById('stars');
+  for (let i = 0; i < 180; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    const size = Math.random() < 0.85 ? Math.random() * 1.5 + 0.5 : Math.random() * 2.5 + 1.5;
+    const opacity = Math.random() * 0.5 + 0.1;
+    const dur = Math.random() * 4 + 3;
+    s.style.cssText = `
+      width:${size}px; height:${size}px;
+      top:${Math.random()*100}%; left:${Math.random()*100}%;
+      --op:${opacity}; --d:${dur}s;
+      animation-delay:${Math.random()*6}s;
+    `;
+    starsEl.appendChild(s);
+  }
+
+  /* ── Typing effect ── */
+  // ✏️ Ubah kalimat-kalimat ini sesuka kamu
+  const phrases = [
+    "IT Security Enthusiast.",
+    "Web Developer.",
+    "Business Owner.",
+    "Future Entrepreneur."
+  ];
+  let pi = 0, ci = 0, del = false;
+  const el = document.getElementById('typed-text');
+  function type() {
+    const p = phrases[pi];
+    el.textContent = del ? p.slice(0, --ci) : p.slice(0, ++ci);
+    if (!del && ci === p.length) { del = true; setTimeout(type, 1800); return; }
+    if (del && ci === 0) { del = false; pi = (pi + 1) % phrases.length; }
+    setTimeout(type, del ? 45 : 80);
+  }
+  type();
+
+  /* ── Scroll fade-in ── */
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.skill-card, .proj-card, .tl-item, .info-row').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(16px)';
+    el.style.transition = 'opacity 0.45s ease, transform 0.45s ease';
+    obs.observe(el);
+  });
+</script>
+</body>
+</html>
